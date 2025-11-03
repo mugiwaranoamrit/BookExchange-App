@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/userdb?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: user_service
+    password: YourStrongDevPass1!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8090/realms/bookexchange
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+app:
+  media:
+    root: ${user.dir}/../upload
+    avatars-subdir: avatars
+
+keycloak:
+  admin:
+    server-url: http://localhost:8090
+    realm: bookexchange
+    client-id: bookexchange-admin
+    client-secret: siTiMz3be3di3fZrVH7oDFhH79JmBehq
+
+

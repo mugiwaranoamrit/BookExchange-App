@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: messaging-service
+
+  # config:
+  #   import: optional:configserver:http://localhost:8888
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/messagesvc?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8
+    username: message
+    password: msg_dev_pwd
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc.time_zone: UTC
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:/db/migration
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8090/realms/bookexchange
+          jwk-set-uri: http://localhost:8090/realms/bookexchange/protocol/openid-connect/certs
+
+server:
+  port: 8094
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    non-secure-port: ${server.port}
+    instance-id: ${spring.application.name}:${server.port}
+
+# For internal calls to trade-service
+clients:
+  trade:
+    base-url: lb://trade-service
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.bookx.messaging: INFO

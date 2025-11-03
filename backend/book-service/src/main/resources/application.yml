@@ -1,0 +1,11 @@
+app:
+  internal:
+    secret: ${INTERNAL_SECRET:dev-secret}
+
+spring:
+  application:
+    name: book-service
+  config:
+    import: optional:configserver:http://localhost:8888
+
+

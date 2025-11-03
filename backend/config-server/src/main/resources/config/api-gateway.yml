@@ -1,0 +1,88 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+      routes:
+        # media for BOOKS
+        - id: book-media
+          uri: lb://book-service
+          predicates:
+            - Path=/media/books/**
+          order: -1
+
+        - id: user-media
+          uri: lb://user-service
+          predicates:
+            - Path=/media/avatars/**
+
+        - id: book-service
+          uri: lb://book-service
+          predicates:
+            - Path=/books/** , /admin/books/**
+
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/users/** , /admin/users/**
+
+        - id: trade-service
+          uri: lb://trade-service
+          predicates:
+            - Path=/trades/**
+          filters:
+            - TokenRelay=
+
+        - id: messaging-service
+          uri: lb://messaging-service
+          predicates:
+            - Path=/api/v1/threads/**,/ws/**
+          filters: [ ]
+
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - http://localhost:5173
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - Authorization
+              - Content-Type
+              - X-Requested-With
+              - Cache-Control
+            exposedHeaders:
+              - Authorization
+              - Location
+            allowCredentials: true
+            maxAge: 3600
+        default-filters:
+          - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      access: read_only
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka

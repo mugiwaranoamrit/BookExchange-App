@@ -1,0 +1,9 @@
+# Project exclude paths
+/backend/api-gateway/target/
+/backend/book-service/target/
+/backend/common-lib/target/
+/backend/config-server/target/
+/backend/messaging-service/target/
+/backend/service-registry/target/
+/backend/trade-service/target/
+/backend/user-service/target/

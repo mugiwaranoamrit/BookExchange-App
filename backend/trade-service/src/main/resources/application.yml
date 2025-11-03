@@ -1,0 +1,16 @@
+app:
+  internal:
+    secret: ${INTERNAL_SECRET:dev-secret}
+
+user:
+  service:
+    url: http://user-service
+book:
+  service:
+    url: http://book-service
+
+spring:
+  application:
+    name: trade-service
+  config:
+    import: optional:configserver:http://localhost:8888

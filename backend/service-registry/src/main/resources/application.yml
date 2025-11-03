@@ -1,0 +1,22 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: service-registry
+  config:
+    import: "optional:configserver:http://localhost:8888"
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
+# (Optional but nice for logs)
+eureka.instance.hostname: localhost
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
